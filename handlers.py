@@ -121,7 +121,7 @@ async def settings_command(message: Message, settings_storage: SettingsStorage) 
 
 @router.message(Command("city"))
 @router.message(F.text == "🏙 Город")
-async def choose_city(message: Message, command: CommandObject | None = None, settings_storage: SettingsStorage | None = None) -> None:
+async def choose_city(message: Message, settings_storage: SettingsStorage, command: CommandObject | None = None) -> None:
     """Предлагает кнопки города или сохраняет город из аргумента команды."""
     if command and command.args:
         city = CITIES.get(command.args.strip().casefold())
