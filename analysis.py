@@ -132,6 +132,8 @@ def write_results(
     """Сохраняет статистику, таблицы и вывод по гипотезе в текстовый отчёт."""
     correlation, correlation_p = stats.spearmanr(frame["ticket_price"], frame["occu_perc"])
     decision = "отклоняется" if test["p_value"] < 0.05 else "не отклоняется"
+    p_text = "< 1e-300" if test["p_value"] == 0 else f"= {test['p_value']:.6g}"
+    correlation_p_text = "< 1e-300" if correlation_p == 0 else f"= {correlation_p:.6g}"
     lines = [
         "АНАЛИЗ НАБОРА CINEMA TICKETS",
         f"Источник: {DATA_URL}",
@@ -152,12 +154,12 @@ def write_results(
         "ПРОВЕРКА ГИПОТЕЗЫ",
         "H0: распределения заполняемости одинаковы во всех сравниваемых кинотеатрах.",
         "H1: распределение заполняемости хотя бы одного кинотеатра отличается.",
-        f"Критерий Краскела–Уоллиса: H = {test['h_statistic']:.4f}, p = {test['p_value']:.6g}.",
+        f"Критерий Краскела–Уоллиса: H = {test['h_statistic']:.4f}, p {p_text}.",
         f"Кинотеатров в тесте: {test['cinemas']}; наблюдений: {test['test_rows']}.",
         f"Нулевая гипотеза {decision} при уровне значимости 0,05.",
         f"Размер эффекта epsilon squared = {test['epsilon_squared']:.4f}.",
         "",
-        f"Дополнительно: rho Спирмена для цены и заполняемости = {correlation:.4f}, p = {correlation_p:.6g}.",
+        f"Дополнительно: rho Спирмена для цены и заполняемости = {correlation:.4f}, p {correlation_p_text}.",
         "Корреляция не доказывает причинно-следственную связь.",
         "",
         "СРЕДНЯЯ ЗАПОЛНЯЕМОСТЬ ПО ДНЯМ НЕДЕЛИ, %",
