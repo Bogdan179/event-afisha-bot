@@ -1,4 +1,5 @@
 import logging
+import os
 from datetime import date
 
 from aiohttp import web
@@ -86,4 +87,8 @@ def create_app() -> web.Application:
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
-    web.run_app(create_app(), host="127.0.0.1", port=8080)
+    web.run_app(
+        create_app(),
+        host=os.getenv("API_HOST", "127.0.0.1"),
+        port=int(os.getenv("API_PORT", "8080")),
+    )
