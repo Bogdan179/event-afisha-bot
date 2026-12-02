@@ -19,7 +19,7 @@ async def main() -> None:
     dispatcher = Dispatcher(storage=MemoryStorage())
     dispatcher.include_router(router)
     dispatcher["api"] = AfishaApiClient(config.api_url)
-    dispatcher["storage"] = SettingsStorage(config.settings_file)
+    dispatcher["settings_storage"] = SettingsStorage(config.settings_file)
     await dispatcher.start_polling(bot)
 
 
